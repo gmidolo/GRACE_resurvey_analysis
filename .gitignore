@@ -18,3 +18,7 @@ data/EMEP_data
 
 # ignore all model csv summaries
 data/output_brms_models/all_results_table.csv
+
+# ignore R script collapser
+src/export_scripts.R
+all_R_scripts.txt
