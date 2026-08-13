@@ -76,7 +76,7 @@ brm_settings <- list(
 )
 
 # function for brms
-fit_brm_model <- function(formula, family, prior, file_path, data_subset = dat) {
+fit_brm_model <- function(formula, family, prior, file_path,  = dat) {
   rlang::exec(
     brm,
     formula = bf(formula),
@@ -89,6 +89,7 @@ fit_brm_model <- function(formula, family, prior, file_path, data_subset = dat) 
 }
 
 # 3. Main Models ####
+st <- Sys.time()
 
 # M1: Species richness change (logRR_S)
 m1  <- fit_brm_model(update(f_rhs, logRR_S ~ .), gaussian(), priors_gaussian, brms_name('m1_lnRR_S'))
@@ -116,10 +117,10 @@ m4_pabd <- fit_brm_model(update(f_pabd, diff.CM_M ~ .), gaussian(), priors_gauss
 
 # Post-1975 subset models
 dat_post75 <- dat %>% filter(historic_sampling_year >= 1975)
-m1_post75 <- fit_brm_model(update(f_rhs, logRR_S ~ .), gaussian(), priors_gaussian, brms_name('m1_lnRR_S_post75'))
-m2_post75 <- fit_brm_model(update(f_rhs, jaccard ~ .), zero_one_inflated_beta(), priors_zoib, brms_name('m2_jaccard_post75'))
-m3_post75 <- fit_brm_model(update(f_rhs, diff.CM_N ~ .), gaussian(), priors_gaussian, brms_name('m3_CM_N_post75'))
-m4_post75 <- fit_brm_model(update(f_rhs, diff.CM_M ~ .), gaussian(), priors_gaussian, brms_name('m4_CM_M_post75'))
+m1_post75 <- fit_brm_model(update(f_rhs, logRR_S ~ .), gaussian(), priors_gaussian, brms_name('m1_lnRR_S_post75'), data_subset = dat_post75)
+m2_post75 <- fit_brm_model(update(f_rhs, jaccard ~ .), zero_one_inflated_beta(), priors_zoib, brms_name('m2_jaccard_post75'), data_subset = dat_post75)
+m3_post75 <- fit_brm_model(update(f_rhs, diff.CM_N ~ .), gaussian(), priors_gaussian, brms_name('m3_CM_N_post75'), data_subset = dat_post75)
+m4_post75 <- fit_brm_model(update(f_rhs, diff.CM_M ~ .), gaussian(), priors_gaussian, brms_name('m4_CM_M_post75'), data_subset = dat_post75)
 
 # M5: Mean Temperature Indicator change (ΔCM_T)
 m5 <- fit_brm_model(update(f_rhs, diff.CM_T ~ .), gaussian(), priors_gaussian, brms_name('m5_CM_T'))
@@ -132,3 +133,6 @@ m1_wide <- fit_brm_model(update(f_rhs, logRR_S ~ .), gaussian(), priors_gaussian
 m2_wide <- fit_brm_model(update(f_rhs, jaccard ~ .), zero_one_inflated_beta(), priors_zoib_wide, brms_name('m2_jaccard_wideprior'))
 m3_wide <- fit_brm_model(update(f_rhs, diff.CM_N ~ .), gaussian(), priors_gaussian_wide, brms_name('m3_CM_N_wideprior'))
 m4_wide <- fit_brm_model(update(f_rhs, diff.CM_M ~ .), gaussian(), priors_gaussian_wide, brms_name('m4_CM_M_wideprior'))
+
+
+print(Sys.time() - st)

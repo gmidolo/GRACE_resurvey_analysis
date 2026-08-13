@@ -159,9 +159,9 @@ they can be regenerated from source using the corresponding scripts.
         buffers, one multi-layer GeoTIFF per plot (layers correspond to
         19th century vs current land-cover periods).
 -   **`data/climate/`** - CHELSA-derived climate data.
-    -   `chelsa_tas_gs_annual_1980_2018.tif`: Stacked annual
+    -   `chelsa_tas_gs_annual_1980_2021.tif`: Stacked annual
         growing-season temperature raster (all years, 1979–2021).
-    -   `chelsa_tas_trend_1980_2018.tif`: Per-cell linear warming trend
+    -   `chelsa_tas_trend_1980_2021.tif`: Per-cell linear warming trend
         (°C/year) from 1979 to 2021.
 -   **`data/protected_areas/`** - Protected-area (WDPA) data.
     -   `protected_areas.rds`: Cropped protected-area polygons for the

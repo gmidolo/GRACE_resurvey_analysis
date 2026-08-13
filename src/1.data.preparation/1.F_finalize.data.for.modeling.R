@@ -138,13 +138,13 @@ diss_res <- bind_rows(res_list)
 # split header metadata for contrasts
 hist_hea <- hea %>% 
   filter(resurvey == 0) %>% 
-  rename(historic_lon = lon, historic_lat = lat, historic_plot_size = plot_size, historic_recording_date = recording_date, historic_surveyor_name = surveyor_name)
+  rename(historic_lon = lon, historic_lat = lat, historic_ESy=ESy, historic_grassland_type = grassland_type, historic_plot_size = plot_size, historic_recording_date = recording_date, historic_surveyor_name = surveyor_name)
 
 rsrv_hea <- hea %>% 
   filter(resurvey == 1) %>% 
-  rename(rsrv_lon = lon, rsrv_lat = lat, rsrv_plot_size = plot_size, rsrv_recording_date = recording_date, rsrv_surveyor_name = surveyor_name)
+  rename(rsrv_lon = lon, rsrv_lat = lat, rsrv_ESy=ESy, rsrv_grassland_type = grassland_type, rsrv_plot_size = plot_size, rsrv_recording_date = recording_date, rsrv_surveyor_name = surveyor_name)
 
-# extract historic & resurvey metrics directly from memory
+# extract historic & resurvey metrics
 hist_S <- dat %>% 
   filter(survey_type == 'historic') %>% 
   select(plot_id, S, sampling_year) %>%
@@ -171,7 +171,8 @@ final_merge <- rsrv_S %>%
   mutate(logRR_S = round(log10(rsrv_S / historic_S), 4)) %>%
   select(
     plot_id, rsrv_S, historic_S, logRR_S, jaccard, beta.jtu, beta.jne, country, 
-    contains('_lon'), contains('_lat'), contains('_sampling_year'), contains('_plot_size'), 
+    contains('_lon'), contains('_lat'),  contains('_ESy'),  
+    contains('_grassland_type'), contains('_sampling_year'), contains('_plot_size'), 
     contains('_surveyor_name'), everything()
   ) %>%
   select(-contains('bio')) %>%
@@ -307,6 +308,7 @@ data_final <- diff_EIV_plot %>%
 # glimpse
 glimpse(data_final)
 
-# export final dataset
+
+# 5. Export final dataset ####
 data_final %>%
   write_csv(paste0(pt2modeldata,'model_input_data.csv'))

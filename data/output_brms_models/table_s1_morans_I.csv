@@ -1,5 +1,17 @@
 Response variable,Moran's I,Expected I,Variance,Z score,P value
-Species richness change (logRR_S),0.0696,-0.0024,4.06e-4,3.574,1.76e-4
-Compositional dissimilarity (Jaccard),0.0533,-0.0024,4.12e-4,2.747,0.00301
-Mean Nutrient Indicator change (ΔCM N),-0.0077,-0.0024,4.08e-4,-0.261,0.603
-Mean Moisture Indicator change (ΔCM M),0.0817,-0.0024,4.09e-4,4.164,1.57e-5
+Species richness change (logRR_S),0.0683,-0.0024,4.06e-4,3.514,2.21e-4
+Species richness change (logRR_S) (Dry),0.0482,-0.0066,0.001012,1.722,0.0426
+Species richness change (logRR_S) (Mesic),-0.0167,-0.0078,0.001232,-0.254,0.6
+Species richness change (logRR_S) (Wet),0.0159,-0.0078,0.001174,0.693,0.244
+Compositional dissimilarity (Jaccard),0.0599,-0.0024,4.12e-4,3.075,0.00105
+Compositional dissimilarity (Jaccard) (Dry),-0.0148,-0.0066,0.001015,-0.256,0.601
+Compositional dissimilarity (Jaccard) (Mesic),-0.0633,-0.0078,0.001237,-1.578,0.943
+Compositional dissimilarity (Jaccard) (Wet),0.0388,-0.0078,0.00122,1.333,0.0912
+Mean Nutrient Indicator change (ΔCM N),-0.0062,-0.0024,4.08e-4,-0.184,0.573
+Mean Nutrient Indicator change (ΔCM N) (Dry),0.0099,-0.0066,9.89e-4,0.525,0.3
+Mean Nutrient Indicator change (ΔCM N) (Mesic),-0.0738,-0.0078,0.00123,-1.884,0.97
+Mean Nutrient Indicator change (ΔCM N) (Wet),-0.0478,-0.0078,0.001203,-1.153,0.876
+Mean Moisture Indicator change (ΔCM M),0.0874,-0.0024,4.09e-4,4.444,4.41e-6
+Mean Moisture Indicator change (ΔCM M) (Dry),-0.0026,-0.0066,0.00101,0.128,0.449
+Mean Moisture Indicator change (ΔCM M) (Mesic),-0.0639,-0.0078,0.001232,-1.6,0.945
+Mean Moisture Indicator change (ΔCM M) (Wet),0.0246,-0.0078,0.001209,0.931,0.176

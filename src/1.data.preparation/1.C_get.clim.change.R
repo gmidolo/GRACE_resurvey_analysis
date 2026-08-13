@@ -3,7 +3,7 @@
 # Email: midolo@fzp.czu.cz
 ##################################################################################
 
-# Description: Download CHELSA v2.1 monthly temperature (tas, 1980–2018) for a
+# Description: Download CHELSA v2.1 monthly temperature (tas, 1980–2021) for a
 #              Central European bounding box, compute annual growing-season means
 #              (Apr–Sep), and derive a per-cell warming trend raster (°C/year)
 
@@ -72,15 +72,15 @@ trend_r <- app(ann_stack, function(v) {
 names(trend_r) <- 'trend_degC_per_year'
 
 #### 4. Export ####
-writeRaster(ann_stack, file.path(out_dir, 'chelsa_tas_gs_annual_1980_2018.tif'),
+writeRaster(ann_stack, file.path(out_dir, 'chelsa_tas_gs_annual_1980_2021.tif'),
             overwrite = T)
-writeRaster(trend_r,   file.path(out_dir, 'chelsa_tas_trend_1980_2018.tif'),
+writeRaster(trend_r,   file.path(out_dir, 'chelsa_tas_trend_1980_2021.tif'),
             overwrite = T)
 
 #### 5. Visualize ####
 out_dir <- 'data/climate'
-ann_stack <- file.path(out_dir, 'chelsa_tas_gs_annual_1980_2018.tif') %>% rast()
-trend_r <- file.path(out_dir, 'chelsa_tas_trend_1980_2018.tif') %>% rast()
+ann_stack <- file.path(out_dir, 'chelsa_tas_gs_annual_1980_2021.tif') %>% rast()
+trend_r <- file.path(out_dir, 'chelsa_tas_trend_1980_2021.tif') %>% rast()
 plot(trend_r, main = 'Growing-season T trend (°C/year), 1979-2021')
 plot(mean(ann_stack), main = 'Mean growing-season temperature (°C), 1979-2021')
 hist(values(trend_r), breaks = 40,
