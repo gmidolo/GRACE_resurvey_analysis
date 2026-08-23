@@ -76,7 +76,7 @@ brm_settings <- list(
 )
 
 # function for brms
-fit_brm_model <- function(formula, family, prior, file_path,  = dat) {
+fit_brm_model <- function(formula, family, prior, file_path,  data_subset = dat) {
   rlang::exec(
     brm,
     formula = bf(formula),
