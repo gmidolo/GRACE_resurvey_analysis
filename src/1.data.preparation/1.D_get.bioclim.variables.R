@@ -59,7 +59,7 @@ ele_dat <- ele_dat %>%
   mutate(resurvey = hea_sp$resurvey, plot_id = hea_sp$plot_id, .before = 1)
 
 #load temperature change Growing-season T trend (°C/year), 43 years, 1979-2021 (obtained from `1c.get.clim.change.R`)
-Tchange <- 'data/climate/chelsa_tas_trend_1980_2018.tif' %>%
+Tchange <- 'data/climate/chelsa_tas_trend_1980_2021.tif' %>%
   rast()
 
 Tchange_dat <- terra::extract(Tchange, hea_sp)

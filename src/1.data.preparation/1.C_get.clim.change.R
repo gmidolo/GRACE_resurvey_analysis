@@ -10,7 +10,7 @@
 ##################################################################################
 
 
-#### 1. Configuration ####
+# 1. Configuration ####
 
 
 # load packages
@@ -33,11 +33,11 @@ chelsa_tas_url <- function(yr, mo) {
 
 # study area
 bbox      <- ext(13.33, 17.57, 47.90, 49.50)
-years     <- 1979:2021 # CHELSA v2.1 monthly covers 1979–2018
+years     <- 1979:2021 # CHELSA v2.1 monthly covers 1979–2021
 gs_months <- sprintf('%02d', 4:9) # Apr–Sep growing season
 
 
-#### 2. Download + cache annual growing-season mean per year ####
+# 2. Download + cache annual growing-season mean per year ####
 
 ann_paths <- setNames(
   file.path(cache_clim_dir, sprintf('tas_gs_%d.tif', years)),
@@ -60,7 +60,7 @@ ann_stack <- rast(ann_paths)
 names(ann_stack) <- as.character(years)
 
 
-#### 3. Grid cell linear trend (°C / year) ####
+# 3. Grid cell linear trend (°C / year) ####
 
 trend_r <- app(ann_stack, function(v) {
   if (anyNA(v)) return(NA_real_)
@@ -71,13 +71,13 @@ trend_r <- app(ann_stack, function(v) {
 
 names(trend_r) <- 'trend_degC_per_year'
 
-#### 4. Export ####
+# 4. Export ####
 writeRaster(ann_stack, file.path(out_dir, 'chelsa_tas_gs_annual_1980_2021.tif'),
             overwrite = T)
 writeRaster(trend_r,   file.path(out_dir, 'chelsa_tas_trend_1980_2021.tif'),
             overwrite = T)
 
-#### 5. Visualize ####
+# 5. Visualize ####
 out_dir <- 'data/climate'
 ann_stack <- file.path(out_dir, 'chelsa_tas_gs_annual_1980_2021.tif') %>% rast()
 trend_r <- file.path(out_dir, 'chelsa_tas_trend_1980_2021.tif') %>% rast()
@@ -88,7 +88,7 @@ hist(values(trend_r), breaks = 40,
      xlab = '°C / year')
 
 
-#### 6. Plotting - country-level patters (optional) ####
+# 6. Plotting - country-level patters (optional) ####
 
 suppressPackageStartupMessages({
   library(tidyverse)
@@ -204,20 +204,21 @@ p_map <- ggplot() +
   geom_sf(data = at_trimmed, fill = 'gray95', color = 'gray70') +
   geom_sf(data = czsk_trimmed, fill = 'gray95', color = 'gray70') +
   
-  geom_raster(data = df_trend_map, aes(x = x, y = y, fill = trend_degC_per_year)) +
+  geom_raster(data = df_trend_map, aes(x = x, y = y, 
+                                       fill = trend_degC_per_year*10)) + 
   
   geom_sf(data = buffer_50km, fill = NA, color = 'black',
           linetype = 'dashed', linewidth = 0.8) +
   
   geom_sf(data = st_transform(at_cz_border_proj, 4326),
           color = 'gray70', linewidth = 1) +
+  
   geom_sf(data = st_transform(at_sk_border_proj, 4326),
           color = 'gray70', linewidth = 1) +
   
   geom_sf(data=dat_sf, col='brown3', alpha=.8) + 
 
-  
-  scale_fill_viridis_c(option = 'viridis', name = 'Trend\n(°C/year)') +
+  scale_fill_viridis_c(option = 'viridis', name = 'Trend\n(°C/decade)') +
   theme_minimal() +
   labs(
     title = 'Spatial patterns - Growing-Season Warming',

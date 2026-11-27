@@ -78,7 +78,8 @@ print(vif(vif_check))
 
 
 # 3. Residual Spatial Autocorrelation (Moran's I) ####
-table_s1 <- map_dfr(names(model_list), function(mod_label) {
+set.seed(123)
+table_s3 <- map_dfr(names(model_list), function(mod_label) {
   mod <- model_list[[mod_label]]
   
   # Filter dat to match the habitat subset of the current model
@@ -108,9 +109,9 @@ table_s1 <- map_dfr(names(model_list), function(mod_label) {
   )
 })
 
-table_s1
+table_s3
 
-write_csv(table_s1, file.path(pth2models, 'table_s1_morans_I.csv'))
+write_csv(table_s3, file.path(pth2models, 'table_s3_morans_I.csv'))
 
 # 4. Main Results Table Export ####
 

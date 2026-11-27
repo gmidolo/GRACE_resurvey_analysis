@@ -9,6 +9,7 @@
 suppressPackageStartupMessages({
   library(tidyverse)
   library(viridis)
+  library(ggrepel)
 })
 
 # 1. Data preparation ####
@@ -157,7 +158,8 @@ p_typology_ts <- plot_dat_ts %>%
   scale_colour_manual(values = clr_ts, name = 'Historical sampling\nperiod (no. plots)') +
   labs(x = expression(Delta*alpha ~ '(annual log10-ratio of mean local richness)'),
        y = expression(Delta*gamma ~ '(annual log10-ratio of regional richness)')) +
-  theme_bw(base_size = 12)
+  theme_bw(base_size = 12) +
+  geom_text_repel(aes(label = group), size = 3, color = 'black', show.legend = FALSE)
 
 p_beta_ts <- plot_dat_ts %>%
   ggplot(aes(x = delta_beta, y = label, colour = label)) +
@@ -211,9 +213,108 @@ p_beta_tsc <- hom_tsc %>%
 
 # 5. Export figures ####
 
+# print figures:
+p_typology_ts
+p_beta_ts
+p_beta_tsc
+
 pth2save <- './fig/'
 if(!dir.exists(pth2save)){dir.create(pth2save)}
 
 ggsave(paste0(pth2save, 'fig5A_alpha.vs_gamma.pdf'), p_typology_ts, width = 5.45, height = 4.15, device = cairo_pdf)
 ggsave(paste0(pth2save, 'fig5A_beta.pdf'), p_beta_ts + theme(axis.title.y = element_blank()), width = 3, height = 4.15, device = cairo_pdf)
 ggsave(paste0(pth2save, 'fig5B_beta_country.pdf'), p_beta_tsc, width = 3.8, height = 5, device = cairo_pdf)
+
+
+# 6. Sensitivity to resampling at fixed sampling size ####
+
+n_rep <- 1000
+n_min <- min(lengths(subgroups_ts))
+
+set.seed(123)
+st <- Sys.time()
+
+resamp_ts <- map_dfr(names(subgroups_ts), function(g) {
+  ids <- subgroups_ts[[g]]
+  map_dfr(seq_len(n_rep), function(i) {
+    compute_metrics(sample(ids, n_min, replace = FALSE), spd, plot_S, delta_method) %>%
+      select(delta_alpha, delta_gamma, delta_beta)
+  }) %>%
+    mutate(group = g, rep = row_number(), .before = 1)
+})
+
+print(Sys.time() - st)
+
+# Labels and colours for groups standardized to n_min plots
+legend_levels <- paste0(names(ts_lbl), ' (', n_min, ')')
+clr_ts_resamp <- setNames(unname(clr_ts), legend_levels)
+
+# Full-data estimates relabelled to match the resampling legend
+plot_dat_full <- plot_dat_ts %>%
+  mutate(label = factor(paste0(group, ' (', n_min, ')'), levels = legend_levels))
+
+# Summary across repeats: median and 2.5-97.5% range
+resamp_sum <- resamp_ts %>%
+  group_by(group) %>%
+  summarise(
+    across(c(delta_alpha, delta_gamma, delta_beta),
+           list(med = median, lo = ~ quantile(.x, 0.025), hi = ~ quantile(.x, 0.975)),
+           .names = '{.col}_{.fn}'),
+    prop_homog = mean(delta_beta < 0),
+    .groups = 'drop'
+  ) %>%
+  mutate(label = factor(paste0(group, ' (', n_min, ')'), levels = legend_levels))
+
+# Full-data versus resampled estimates
+comparison_tbl <- hom_ts %>%
+  select(group, n_plots, full_alpha = delta_alpha, full_gamma = delta_gamma, full_beta = delta_beta) %>%
+  left_join(
+    resamp_sum %>%
+      select(group, resamp_alpha = delta_alpha_med, resamp_gamma = delta_gamma_med,
+             resamp_beta = delta_beta_med, beta_lo = delta_beta_lo,
+             beta_hi = delta_beta_hi, prop_homog),
+    by = 'group'
+  )
+
+print(comparison_tbl, width = Inf)
+
+# write_csv(comparison_tbl, 'data/output_homogenization_resampling_comparison.csv')
+
+# Shared axis range for full-data and resampled estimates
+ax_rng <- c(
+  resamp_sum$delta_alpha_lo, resamp_sum$delta_alpha_hi,
+  resamp_sum$delta_gamma_lo, resamp_sum$delta_gamma_hi,
+  plot_dat_ts$delta_alpha_lo, plot_dat_ts$delta_alpha_hi,
+  plot_dat_ts$delta_gamma_lo, plot_dat_ts$delta_gamma_hi
+) %>%
+  range(na.rm = TRUE)
+
+p_typology_resamp <- ggplot(resamp_sum, aes(delta_alpha_med, delta_gamma_med, colour = label)) +
+  geom_abline(slope = 1, intercept = 0, linetype = 'dashed', colour = 'grey40') +
+  geom_hline(yintercept = 0, colour = 'grey70', linewidth = 0.4) +
+  geom_vline(xintercept = 0, colour = 'grey70', linewidth = 0.4) +
+  geom_errorbar(aes(ymin = delta_gamma_lo, ymax = delta_gamma_hi), width = 0, alpha = 0.75) +
+  geom_errorbar(aes(xmin = delta_alpha_lo, xmax = delta_alpha_hi),
+                width = 0, alpha = 0.75, orientation = 'y') +
+  geom_point(data = plot_dat_full, aes(delta_alpha, delta_gamma, colour = label),
+             shape = 1, size = 4, stroke = 0.8, alpha = 0.8) +
+  geom_point(size = 3, shape = 16) +
+  scale_colour_manual(values = clr_ts_resamp, name = 'Historical sampling period\n(mean no. plots)') +
+  coord_cartesian(xlim = ax_rng, ylim = ax_rng) +
+  labs(
+    x = expression(Delta*alpha ~ '(annual log10-ratio of mean local richness)'),
+    y = expression(Delta*gamma ~ '(annual log10-ratio of regional richness)')
+    # ,caption = paste0(
+    #   'Filled: median of ', n_rep, ' subsamples of ', n_min,
+    #   ' plots (bars: 2.5-97.5% range across subsamples).\n',
+    #   'Open circles: full-data estimates.'
+    #)
+  ) +
+  theme_bw(base_size = 12) +
+  theme(plot.caption = element_text(size = 10, hjust = 0, colour = 'grey30'))
+
+p_typology_resamp
+
+ggsave(
+  paste0(pth2save, 'fig5A_alpha.vs_gamma_sens_resampled.png'),
+  p_typology_resamp, width = 6.45, height = 4.15, background = 'white', dpi = 600)

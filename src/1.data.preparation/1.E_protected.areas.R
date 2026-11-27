@@ -90,8 +90,9 @@ pas_crop_ss <- pas_crop %>%
 
 ## extract PA at site (All vs Restricted)
 extract_pa_sites <- function(sp_data, pa_subset) {
-  res_intersect <- st_intersection(sp_data, pa_subset) %>% 
-    select(resurvey, plot_id, geometry, DESIG, DESIG_E, IUCN_CA)
+  res_intersect <- st_intersection(sp_data, pa_subset)
+  res_intersect <- res_intersect %>% 
+    select(resurvey, plot_id, geometry, DESIG, DESIG_E, IUCN_CA, STATUS_)
   
   res_na <- sp_data %>% 
     anti_join(st_drop_geometry(res_intersect), c('resurvey', 'plot_id')) %>%
@@ -121,7 +122,7 @@ pa_data <- hea_pa %>%
   left_join(
     hea_pa_restricted %>%
       mutate(pa_site_restrict = ifelse(!is.na(IUCN_CA), 1, 0)) %>%
-      select(-IUCN_CA, -DESIG, -DESIG_E),
+      select(-IUCN_CA, -DESIG, -DESIG_E, -STATUS_),
     by = c('resurvey', 'plot_id')
   )
 glimpse(pa_data)
@@ -129,18 +130,23 @@ glimpse(pa_data)
 pa_data %>% left_join(hea) %>% filter(resurvey==1) %>% ungroup() %>% group_by(country,pa_site_restrict) %>% summarise(n=n())
 pa_data %>% left_join(hea) %>% filter(resurvey==1) %>% ungroup() %>% group_by(country,pa_site) %>% summarise(n=n())
 
+# # Check pa data year status in final dataset
+# final_dat <- read_csv('data/model_data/model_input_data.csv', show_col_types = FALSE) 
+# 
+# hea_pa_restricted %>%
+#   filter(resurvey == 1, !is.na(IUCN_CA)) %>%
+#   group_by(plot_id) %>%
+#   summarise(desig_year = if (all(is.na(STATUS_))) NA_real_ else min(STATUS_, na.rm = TRUE)) %>%
+#   left_join(final_dat %>% distinct(plot_id, historic_sampling_year, rsrv_sampling_year)) %>%
+#   summarise(n = n(),
+#             prop_missing_year = mean(is.na(desig_year)),
+#             prop_after_hist   = mean(desig_year > historic_sampling_year, na.rm = TRUE),
+#             median_yrs_prot_at_resurvey = median(rsrv_sampling_year - desig_year, na.rm = TRUE))
 
-# pa_data %>% left_join(hea) %>% filter(resurvey==1) %>% ungroup() %>% 
-#   select(-grassland_type) %>%
-#   left_join(hea %>% filter(resurvey==0) %>% select(grassland_type, plot_id)) %>%
-#   group_by(country,pa_site_restrict,grassland_type) %>% summarise(n=n())
-# pa_data %>% left_join(hea) %>% filter(resurvey==1) %>% ungroup() %>% 
-#   select(-grassland_type) %>%
-#   left_join(hea %>% filter(resurvey==0) %>% select(grassland_type, plot_id)) %>%
-#   group_by(country,pa_site,grassland_type) %>% summarise(n=n())
 
 # export
 pa_data %>%
+  select(-STATUS_) %>%
   write_csv(
     paste0(pth2predictors, 'pa_', version_name, '.csv.gz')
   )

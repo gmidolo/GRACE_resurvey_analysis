@@ -1,4 +1,4 @@
-# Data and R code for *Warming and protected areas shape long-term plant community change in Central European grasslands*
+# Data and R code for *Long-term plant community change in Central European grasslands is associated with warming and protection status*
 
 ------------------------------------------------------------------------
 
@@ -11,7 +11,6 @@ consisting of 411 survey-resurvey vegetation plot pairs of grassland
 vegetation in Austria, Czechia, and Slovakia covering 95 years of
 timespan. We test how climate warming, landscape change, and
 protected-area status shape long-term change in plant diversity.
-
 
 ## Table of Contents
 
@@ -26,6 +25,7 @@ protected-area status shape long-term change in plant diversity.
 -   [Metadata:
     `data/model_data/model_input_data.csv`](#metadata-datamodel_datamodel_input_datacsv)
 -   [License](#license)
+-   [Use of AI tools](#use-of-ai-tools)
 -   [Citation](#citation)
 
 ## Authors and Contact
@@ -186,8 +186,7 @@ they can be regenerated from source using the corresponding scripts.
     (from `brms` package; `.rds` format) for all main and sensitivity models. 
     In addition, it contains the following:
     -   `main_results_table.csv`: Posterior summaries (median, 95% HDI,
-        probability of direction) of fixed effects for the four main
-        models.
+        probability of direction) of fixed effects for the main models.
     -   `table_s1_morans_I.csv`: Moran's I test statistics for residual
         spatial autocorrelation of the main models.
 -   **`data/output_pseudoturnover_sim/`** - Output of the
@@ -255,14 +254,14 @@ figures/tables.
 -   [`2.C_model_diagnostics_and_tables.R`](src/2.analysis/2.C_model_diagnostics_and_tables.R):
     Runs model diagnostics and summarize outputs.
 -   [`2.D_model_visualization.R`](src/2.analysis/2.D_model_visualization.R):
-    Produces the main-text and supplementary figures.
+    Produces the main-text and supplementary figures. It also back-transforms interpretable regression coefficients reported in the Results.
 -   [`2.E_Jaccard_pseudoturnover_simulation.R`](src/2.analysis/2.E_Jaccard_pseudoturnover_simulation.R):
-    Simulate how much of the observed Jaccard dissimilarity could be
-    attributable to observation error.
+    Simulate how much of the observed Jaccard dissimilarity could be attributable to observation error.
 -   [`2.F_modeling_homogenization_temporal.R`](src/2.analysis/2.F_modeling_homogenization_temporal.R):
-    Analyzes temporal patterns of biotic homogenization/differentiation.
+    Analyzes temporal patterns of biotic homogenization/differentiation.It also contains the fixed-size resampling sensitivity
+    analysis using the smallest sample size available (32 plots) across sampling periods.
 -   [`2.G_Ndeposition_EMEP_trends.R`](src/2.analysis/2.G_Ndeposition_EMEP_trends.R):
-    Comparing atmospheric nitrogen deposition trends (1990-2024) between Austria and
+    Obtain and compare atmospheric nitrogen deposition trends (1990-2024) between Austria and
     Czechia-Slovakia using [EMEP model data](https://www.emep.int/mscw/mscw_moddata.html)).
 
 ### Helper scripts
@@ -326,6 +325,22 @@ N.B. In the modeling scripts
 number, 2023 − 1870) are derived directly from `grassland_*`
 columns above in the script.
 
+## Use of AI tools
+
+Parts of the R code in this repository were generated with the
+assistance of an AI tool (Claude, Anthropic; model Sonnet 5.5). Specifically:
+
+-   [`src/utils.R`](src/utils.R): the helper functions in section 2 (plotting
+    and model-interpretation helpers) were generated with AI.
+-   [`2.D_model_visualization.R`](src/2.analysis/2.D_model_visualization.R):
+    the code in section 7 (back-transformation of model coefficients into
+    interpretable coefficients, as reported in the Results) was generated with AI.
+
+All AI-assisted code was reviewed, tested, and verified by the first author
+(Gabriele Midolo), who takes full responsibility for the code and results.
+The study design, data collection, statistical analyses, and interpretation of
+the results were conducted by the authors.
+
 ## License
 
 **Vegetation data** are available under the terms of the Creative Commons Attribution 4.0 International (CC BY) - see [Data
@@ -340,11 +355,10 @@ General Public License v3.0 (GPL-3.0)
 #### Paper citation
 
 Midolo, G., Haring, V., Clark, A.T., Shih Mendez, E., Skokanová, H.,
-Sychrová, M., ... & Keil, P. Warming and protected areas shape long-term
-plant community change in Central European grasslands. *In preparation/Under review*.
+Sychrová, M., ... & Keil, P. Long-term plant community change in Central European grasslands is associated with warming and protection status. *In preparation/Under review*.
 
 #### Data citation
 
 Haring, V., Midolo, G., Keil, P., Chytrý, M., Essl, F., Shih Mendez, E, ... & Clark, A. T. (2026).
 GRACE Resurvey of Central European Grassland Vegetation to study the Impacts of Country-Level Landscape Dynamics on Biodiversity.
-*EcoEvoRxiv*. <https://doi.org/10.32942/X2164H>
+*EcoEvoRxiv*. <https://doi.org/10.32942/X2R69X>
