@@ -233,7 +233,7 @@ piA <- plot_brms_condeffect(
 piB <- plot_brms_condeffect(
   model = m2i, effect = 'timespan:protected_restricted', dat = dat,
   x_var = 'timespan', group_var = 'protected_restricted',
-  x_label = 'Timespan (years)', y_label = 'Jaccard index',
+  x_label = 'Timespan (years)', y_label = 'Jaccard dissimilarity',
   group_label = 'Protected areas', title = 'Compositional Dissimilarity',
   subtitle = 'Protected areas × Timespan', alpha.point = .4
 )

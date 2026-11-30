@@ -2,18 +2,24 @@
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
 <svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    width="266.69998mm"
    height="101.6mm"
    viewBox="0 0 266.69998 101.6"
    version="1.1"
    id="svg1"
    xml:space="preserve"
-   inkscape:version="1.3.2 (091e20e, 2023-11-25, custom)"
-   sodipodi:docname="fig.4.svg"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg"><sodipodi:namedview
+   inkscape:version="0.92.5 (2060ec1f9f, 2020-04-08)"
+   sodipodi:docname="fig.4.svg"><metadata
+     id="metadata1498"><rdf:RDF><cc:Work
+         rdf:about=""><dc:format>image/svg+xml</dc:format><dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" /><dc:title></dc:title></cc:Work></rdf:RDF></metadata><sodipodi:namedview
      id="namedview1"
      pagecolor="#ffffff"
      bordercolor="#000000"
@@ -24,14 +30,15 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
      inkscape:zoom="1.0128998"
-     inkscape:cx="520.28837"
-     inkscape:cy="-65.653086"
+     inkscape:cx="475.43831"
+     inkscape:cy="35.135286"
      inkscape:window-width="2560"
-     inkscape:window-height="1351"
-     inkscape:window-x="-9"
-     inkscape:window-y="-9"
+     inkscape:window-height="1369"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
      inkscape:window-maximized="1"
-     inkscape:current-layer="g1"><inkscape:page
+     inkscape:current-layer="g1"
+     showgrid="false"><inkscape:page
        x="-0.2053082"
        y="-0.20531315"
        width="264.1553"
@@ -1529,7 +1536,8 @@
          x="30.316605 37.433403 40.979004"
          y="86.109383"
          sodipodi:role="line"
-         id="tspan448">0.5</tspan></text><path
+         id="tspan448">0.5</tspan></text>
+<path
        id="path448"
        d="m 51.296227,264.89599 h 3.984"
        style="fill:none;stroke:#333333;stroke-width:1.55197;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1" /><path
@@ -1569,7 +1577,8 @@
          x="52.410355 59.527153 63.072754 70.189552 105.41515 112.53195 116.07755 123.19435 158.43275 165.54955 169.09515 176.21194 211.43755 218.55435 222.09995 229.21675 264.44235 271.55914 275.10474 282.22156"
          y="298.80728"
          sodipodi:role="line"
-         id="tspan457">0.350.400.450.500.55</tspan></text><text
+         id="tspan457">0.350.400.450.500.55</tspan></text>
+<text
        id="text458"
        xml:space="preserve"
        x="67.759315"
@@ -1579,7 +1588,8 @@
          x="67.759315 82.847313 91.743317 97.071312 110.39931 113.95132 122.84731 131.74332 136.17531 145.07132 153.96732 162.86331 171.75931 177.08731 185.98331 194.8793 203.77531 212.67131 217.10332 222.4313 228.81531 240.36729 244.7993 253.6953 262.59131 270.59131 279.4873 288.3833 297.2793"
          y="317.58853"
          sodipodi:role="line"
-         id="tspan458">Warming 1979-2021 (°C/decade)</tspan></text><text
+         id="tspan458">Warming 1979-2021 (°C/decade)</tspan></text>
+<text
        id="text459"
        xml:space="preserve"
        transform="rotate(-90)"
@@ -1590,7 +1600,8 @@
          x="-251.5573 -248.00529 -239.10928"
          y="17.053102"
          sodipodi:role="line"
-         id="tspan459">log</tspan></text><text
+         id="tspan459">log</tspan></text>
+<text
        id="text460"
        xml:space="preserve"
        transform="rotate(-90)"
@@ -1601,7 +1612,8 @@
          x="-230.20833 -223.98112"
          y="19.954144"
          sodipodi:role="line"
-         id="tspan460">10</tspan></text><text
+         id="tspan460">10</tspan></text>
+<text
        id="text461"
        xml:space="preserve"
        transform="rotate(-90)"
@@ -1611,7 +1623,8 @@
          style="font-variant:normal;font-weight:normal;font-size:20px;font-family:Symbol;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.33333"
          x="-217.75"
          y="17.053102"
-         id="tspan461">(</tspan></text><text
+         id="tspan461">(</tspan></text>
+<text
        id="text462"
        xml:space="preserve"
        transform="rotate(-90)"
@@ -1621,7 +1634,8 @@
          style="font-variant:normal;font-weight:normal;font-size:16px;font-family:Arial;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.33333"
          x="-211.08855"
          y="17.053102"
-         id="tspan462">S</tspan></text><text
+         id="tspan462">S</tspan></text>
+<text
        id="text463"
        xml:space="preserve"
        transform="rotate(-90)"
@@ -1632,7 +1646,8 @@
          x="-200.41667 -196.68707 -190.45987 -184.85986 -178.63268 -174.90308 -169.30307 -163.07587"
          y="19.954144"
          sodipodi:role="line"
-         id="tspan463">resurvey</tspan></text><path
+         id="tspan463">resurvey</tspan></text>
+<path
        id="path463"
        d="M 19.407061,155.396 3.2403949,151.24533"
        style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1" /><text
@@ -1645,7 +1660,8 @@
          style="font-variant:normal;font-weight:normal;font-size:16px;font-family:Arial;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.33333"
          x="-149.17188"
          y="17.053102"
-         id="tspan464">S</tspan></text><text
+         id="tspan464">S</tspan></text>
+<text
        id="text465"
        xml:space="preserve"
        transform="rotate(-90)"
@@ -1656,7 +1672,8 @@
          x="-138.5 -132.2728 -129.78641 -124.1864 -121.084 -114.8568 -111.1272 -108.6408 -103.0408 -96.813599"
          y="19.954144"
          sodipodi:role="line"
-         id="tspan465">historical</tspan></text><text
+         id="tspan465">historical</tspan></text>
+<text
        id="text466"
        xml:space="preserve"
        transform="rotate(-90)"
@@ -1666,7 +1683,8 @@
          style="font-variant:normal;font-weight:normal;font-size:20px;font-family:Symbol;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.33333"
          x="-94.307289"
          y="17.053102"
-         id="tspan466">)</tspan></text><text
+         id="tspan466">)</tspan></text>
+<text
        id="text476"
        xml:space="preserve"
        x="55.280148"
@@ -1676,7 +1694,8 @@
          x="55.280148 70.368149 79.264145 84.592148 97.920143 101.47215 110.36815 119.26414 123.69614 133.02414 137.45615 147.21614 150.76814 164.09615 172.99214 180.99214 189.88814 198.78413"
          y="45.244793"
          sodipodi:role="line"
-         id="tspan476">Warming × Timespan</tspan></text><text
+         id="tspan476">Warming × Timespan</tspan></text>
+<text
        id="text477"
        xml:space="preserve"
        x="76.012703"
@@ -1686,7 +1705,8 @@
          x="76.012703 88.799904 99.475105 110.15031 119.7503 124.0127 134.6879 144.2879 149.60629 163.4687 167.73109 177.3311 188.0063 198.68149 209.35669 218.9567 228.55669 233.87509 247.73749 258.41269 269.08789 279.76309 290.43829"
          y="21.713541"
          sodipodi:role="line"
-         id="tspan477">Species Richness Change</tspan></text><text
+         id="tspan477">Species Richness Change</tspan></text>
+<text
        id="text478"
        xml:space="preserve"
        x="56.430637"
@@ -1695,7 +1715,8 @@
          style="font-variant:normal;font-weight:700;font-size:18.6667px;font-family:Arial;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.33333"
          x="56.430637"
          y="20.041668"
-         id="tspan478">A</tspan></text><path
+         id="tspan478">A</tspan></text>
+<path
        id="path478"
        d="M 252,0 H 504 V 288 H 252 Z"
        style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:#ffffff;stroke-width:1.16398;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
@@ -3014,7 +3035,8 @@
          x="343.85641 350.97321 354.5188"
          y="71.578156"
          sodipodi:role="line"
-         id="tspan914">1.0</tspan></text><path
+         id="tspan914">1.0</tspan></text>
+<path
        id="path914"
        d="m 364.83521,251.68266 h 3.98533"
        style="fill:none;stroke:#333333;stroke-width:1.55197;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1" /><path
@@ -3045,7 +3067,8 @@
          x="430.47623 437.59302 500.79941 507.9162 571.12262 578.23944"
          y="298.80728"
          sodipodi:role="line"
-         id="tspan920">255075</tspan></text><text
+         id="tspan920">255075</tspan></text>
+<text
        id="text921"
        xml:space="preserve"
        x="444.27829"
@@ -3055,18 +3078,20 @@
          x="444.27829 454.0383 457.5903 470.9183 479.8143 487.8143 496.7103 505.60626 514.50232 518.93427 524.26227 532.26227 541.15833 550.05432 555.38232 563.38232"
          y="317.58853"
          sodipodi:role="line"
-         id="tspan921">Timespan (years)</tspan></text><text
+         id="tspan921">Timespan (years)</tspan></text>
+<text
        id="text922"
        xml:space="preserve"
        transform="rotate(-90)"
-       x="-218.96355"
+       x="-234.01933"
        y="338.74786"
-       style="font-size:16px;stroke-width:1.33333"><tspan
-         style="font-variant:normal;font-weight:normal;font-size:16px;font-family:Arial;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.33333"
-         x="-218.96355 -210.96355 -202.06754 -194.06754 -186.06754 -177.17154 -171.84354 -162.94754 -158.51555 -154.96355 -146.06754 -137.17154 -128.27554"
+       style="font-size:16px;stroke-width:1.33333004"><tspan
+         style="font-variant:normal;font-weight:normal;font-size:16px;font-family:Arial;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.33333004"
+         x="-234.01933 -226.01933 -217.12332 -209.12332 -201.12332 -192.22733 -186.89932 -178.00333"
          y="338.74786"
          sodipodi:role="line"
-         id="tspan922">Jaccard index</tspan></text><text
+         id="tspan922">Jaccard dissimilarity</tspan></text>
+<text
        id="text929"
        xml:space="preserve"
        x="368.81998"
@@ -3076,7 +3101,8 @@
          x="368.81998 379.47595 384.80396 393.69995 398.13196 407.02795 415.02795 419.45996 428.35596 437.25195 441.68396 450.57996 455.90796 464.80396 473.69995 481.69995 486.13196 495.45996 499.89197 509.65198 513.20398 526.53198 535.42798 543.42798 552.32397 561.21997"
          y="45.244793"
          sodipodi:role="line"
-         id="tspan929">Protected areas × Timespan</tspan></text><text
+         id="tspan929">Protected areas × Timespan</tspan></text>
+<text
        id="text930"
        xml:space="preserve"
        x="390.81015"
@@ -3086,7 +3112,8 @@
          x="390.81015 404.67255 415.34775 431.34134 442.01654 452.69174 462.29175 466.55414 471.87256 476.13495 486.81015 497.48538 508.16058 512.42297 517.74139 531.60376 535.86621 545.46619 555.06616 559.32855 575.3222 579.58459 583.84698 594.52216 600.91577 605.17816 610.49658"
          y="21.713541"
          sodipodi:role="line"
-         id="tspan930">Compositional Dissimilarity</tspan></text><text
+         id="tspan930">Compositional Dissimilarity</tspan></text>
+<text
        id="text931"
        xml:space="preserve"
        x="368.20755"
@@ -3095,7 +3122,8 @@
          style="font-variant:normal;font-weight:700;font-size:18.6667px;font-family:Arial;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.33333"
          x="368.20755"
          y="20.041668"
-         id="tspan931">B</tspan></text><path
+         id="tspan931">B</tspan></text>
+<path
        id="path931"
        d="M 671.98703,-0.01295089 H 996.8433 V 384.01294 H 671.98703 Z"
        style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:#ffffff;stroke-width:1.52607;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1" /><path
@@ -4426,7 +4454,8 @@
          style="font-variant:normal;font-weight:normal;font-size:12.8px;font-family:Arial;writing-mode:lr-tb;fill:#4d4d4d;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.33333"
          x="676.33191"
          y="92.895813"
-         id="tspan1372">1</tspan></text><path
+         id="tspan1372">1</tspan></text>
+<path
        id="path1372"
        d="m 686.63984,263.34399 h 3.984"
        style="fill:none;stroke:#333333;stroke-width:1.55197;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1" /><path
@@ -4460,7 +4489,8 @@
          x="752.34229 759.45911 822.72949 829.84631 893.10388 900.2207"
          y="298.80728"
          sodipodi:role="line"
-         id="tspan1379">255075</tspan></text><text
+         id="tspan1379">255075</tspan></text>
+<text
        id="text1380"
        xml:space="preserve"
        x="766.19647"
@@ -4470,7 +4500,8 @@
          x="766.19647 775.95648 779.50848 792.83649 801.73248 809.73248 818.62848 827.52448 836.42047 840.85248 846.18048 854.18048 863.07648 871.97247 877.30048 885.30048"
          y="317.58853"
          sodipodi:role="line"
-         id="tspan1380">Timespan (years)</tspan></text><text
+         id="tspan1380">Timespan (years)</tspan></text>
+<text
        id="text1381"
        xml:space="preserve"
        transform="rotate(-90)"
@@ -4485,7 +4516,8 @@
          x="-181.92642 -170.37442"
          y="665.17236"
          sodipodi:role="line"
-         id="tspan1382">CM</tspan></text><text
+         id="tspan1382">CM</tspan></text>
+<text
        id="text1382"
        xml:space="preserve"
        transform="rotate(-90)"
@@ -4495,7 +4527,8 @@
          style="font-variant:normal;font-weight:normal;font-size:11.2px;font-family:Arial;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.33333"
          x="-157.02605"
          y="668.07343"
-         id="tspan1383">M</tspan></text><text
+         id="tspan1383">M</tspan></text>
+<text
        id="text1390"
        xml:space="preserve"
        x="690.62354"
@@ -4505,7 +4538,8 @@
          x="690.62354 701.27954 706.60754 715.50354 719.93555 728.83154 736.83154 741.26355 750.15955 759.05554 763.48755 772.38354 777.71155 786.60754 795.50354 803.50354 807.93555 817.26355 821.69556 831.45557 835.00757 848.33551 857.23157 865.23151 874.12756 883.02356"
          y="45.244793"
          sodipodi:role="line"
-         id="tspan1390">Protected areas × Timespan</tspan></text><text
+         id="tspan1390">Protected areas × Timespan</tspan></text>
+<text
        id="text1391"
        xml:space="preserve"
        x="713.33063"
@@ -4515,7 +4549,8 @@
          x="713.33063 729.32428 739.99945 750.67468 761.34985 766.66827 782.66187 793.33704 797.59943 807.19946 812.51788 823.19305 829.58667 840.26184 845.58026 850.89868 861.57385 872.24902 876.51147 886.11145 896.78662 902.10504 912.78027 919.17383 924.49225 938.35468 949.02985 959.70508 970.38025 981.05542"
          y="21.713541"
          sodipodi:role="line"
-         id="tspan1391">Mean Moisture Indicator Change</tspan></text><text
+         id="tspan1391">Mean Moisture Indicator Change</tspan></text>
+<text
        id="text1392"
        xml:space="preserve"
        x="690.96246"
@@ -4524,7 +4559,8 @@
          style="font-variant:normal;font-weight:700;font-size:18.6667px;font-family:Arial;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.33333"
          x="690.96246"
          y="20.041668"
-         id="tspan1392">C</tspan></text><g
+         id="tspan1392">C</tspan></text>
+<g
        id="g5566"
        transform="matrix(1.3333333,0,0,1.3333333,-858.38868,-62.720489)"><g
    id="g17782-5"
@@ -4540,6 +4576,7 @@
      id="tspan15042-5"
      x="287.27527"
      y="-266.23013">12 (0.1 quantile)</tspan></text>
+
 <text
    xml:space="preserve"
    style="font-style:normal;font-weight:normal;font-size:30px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.75"
@@ -4547,6 +4584,7 @@
    y="-181.95183"
    id="text17492-6"
    transform="scale(1,-1)" />
+
 <g
    id="g17734-5"
    transform="matrix(1,0,0,-0.99999997,-164.03534,426.33781)"><path
@@ -4578,6 +4616,7 @@
      id="tspan15042-3-4"
      x="371.08536"
      y="-266.5795">5 - 22 years</tspan></text>
+
 <text
    transform="scale(1,-1)"
    y="-254.65504"
@@ -4589,6 +4628,7 @@
      id="tspan17530-5"
      sodipodi:role="line"
      style="stroke-width:1">23 - 49 years</tspan></text>
+
 <text
    x="371.08536"
    style="font-variant:normal;font-weight:normal;font-size:9px;font-family:Helvetica;-inkscape-font-specification:Helvetica;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1"
@@ -4600,6 +4640,7 @@
      id="tspan17534-7"
      x="371.08536"
      y="-242.20935">50 - 94 years</tspan></text>
+
 </g><g
    transform="matrix(1,0,0,-0.28839887,-236.36066,133.85539)"
    id="g15022-0-4-8"
@@ -4624,6 +4665,7 @@
      id="tspan15042-0-7-2"
      x="295.45096"
      y="83.670059">33 (0.5 quantile)</tspan></text>
+
 <text
    style="font-variant:normal;font-weight:normal;font-size:9px;font-family:Helvetica;-inkscape-font-specification:Helvetica;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
    id="text15060-7-6"
@@ -4633,6 +4675,7 @@
      id="tspan15058-9-1"
      x="295.67963"
      y="95.845406">65 (0.9 quantile)</tspan></text>
+
 <g
    transform="matrix(1,0,0,-0.28839887,-236.26251,157.22367)"
    id="g15022-0-5-5-8"
@@ -4655,6 +4698,7 @@
      x="669.84357"
      y="322.53366"
      id="tspan4">(years)</tspan></text>
+
 </g><rect
        style="fill:none;fill-opacity:1;stroke:#c4c4c4;stroke-width:1.1263;stroke-opacity:1"
        id="rect4"
@@ -4677,7 +4721,8 @@
          sodipodi:role="line"
          id="tspan1378"
          x="517.02063"
-         y="359.51703">Protection status</tspan></text><path
+         y="359.51703">Protection status</tspan></text>
+<path
        inkscape:connector-curvature="0"
        id="path1378-9"
        d="m 673.32848,332.44796 h 23.04134 v 23.04133 h -23.04134 z"
@@ -4714,7 +4759,8 @@
          sodipodi:role="line"
          id="tspan1383-8"
          x="704.33417"
-         y="346.57227">protected</tspan></text><text
+         y="346.57227">protected</tspan></text>
+<text
        id="text1383-5-1"
        xml:space="preserve"
        x="704.85211"
@@ -4724,4 +4770,5 @@
          sodipodi:role="line"
          id="tspan1383-8-0"
          x="704.85211"
-         y="371.16345">unprotected</tspan></text></g></svg>
+         y="371.16345">unprotected</tspan></text>
+</g></svg>
