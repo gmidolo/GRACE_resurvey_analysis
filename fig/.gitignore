@@ -1,5 +1,5 @@
 # gitignore
-.svg
+*.svg
 FIGURE_*
 fig_*
 homo*
