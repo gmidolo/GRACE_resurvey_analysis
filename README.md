@@ -355,7 +355,7 @@ General Public License v3.0 (GPL-3.0)
 #### Paper citation
 
 Midolo, G., Haring, V., Clark, A.T., Shih Mendez, E., Skokanová, H.,
-Sychrová, M., ... & Keil, P. Long-term plant community change in Central European grasslands is associated with warming and protection status. *In preparation/Under review*.
+Sychrová, M., ... & Keil, P. (2027). Long-term plant community change in Central European grasslands is associated with warming and protection status. *Global Change Biology*.
 
 #### Data citation
 
